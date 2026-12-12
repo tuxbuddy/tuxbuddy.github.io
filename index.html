@@ -222,6 +222,63 @@
   #tuxbuddy-landing .phase h4 { margin: 0 0 4px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   #tuxbuddy-landing .phase .sub { font-size: 13px; color: var(--secondary); }
 
+  #tuxbuddy-landing .pos-sec { padding: 96px 32px 104px; text-align: center; }
+  #tuxbuddy-landing .pos-sec h2 { margin: 0 0 8px; font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.02em; }
+  #tuxbuddy-landing .pos-sec .cn-sub { font-size: 18px; color: var(--secondary); margin-bottom: 56px; }
+  #tuxbuddy-landing .compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  #tuxbuddy-landing .cmp { background: var(--bg-gray); border-radius: 24px; padding: 30px 28px 26px; }
+  #tuxbuddy-landing .cmp.hl { background: #fff; border: 1px solid var(--hairline); }
+  #tuxbuddy-landing .cmp h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  #tuxbuddy-landing .cmp ul { margin: 0; padding: 0; list-style: none; }
+  #tuxbuddy-landing .cmp li { font-size: 14px; line-height: 1.6; color: var(--secondary); padding: 7px 0 7px 20px; position: relative; }
+  #tuxbuddy-landing .cmp li::before { content: "—"; position: absolute; left: 0; color: var(--tertiary); }
+  #tuxbuddy-landing .cmp.hl li::before { content: "✔"; color: #30D158; }
+
+  #tuxbuddy-landing .eco-sec { background: var(--bg-gray); padding: 96px 32px 104px; }
+  #tuxbuddy-landing .eco-sec .sec-head { text-align: center; margin-bottom: 48px; }
+  #tuxbuddy-landing .eco-sec h2 { margin: 0 0 8px; font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.02em; }
+  #tuxbuddy-landing .eco-sec .cn-sub { font-size: 18px; color: var(--secondary); }
+  #tuxbuddy-landing .eco-note { max-width: 1080px; margin: 28px auto 0; font-size: 13px; color: var(--tertiary); text-align: center; }
+  #tuxbuddy-landing .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  #tuxbuddy-landing .eco { background: #fff; border-radius: 24px; padding: 26px 24px 22px; }
+  #tuxbuddy-landing .eco h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  #tuxbuddy-landing .eco .role { font-size: 12px; color: var(--tertiary); margin-bottom: 12px; }
+  #tuxbuddy-landing .eco ul { list-style: none; margin: 0; padding: 0; }
+  #tuxbuddy-landing .eco li { font-size: 13px; line-height: 1.5; padding: 4px 0; }
+  #tuxbuddy-landing .eco a { color: var(--link); font-weight: 500; }
+  #tuxbuddy-landing .eco a:hover { text-decoration: underline; }
+  #tuxbuddy-landing .eco .dim { color: var(--tertiary); font-size: 12px; display: block; }
+
+  #tuxbuddy-landing .gs-sec { background: var(--bg-gray); padding: 96px 32px 104px; text-align: center; }
+  #tuxbuddy-landing .gs-sec h2 { margin: 0 0 8px; font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.02em; }
+  #tuxbuddy-landing .gs-sec .cn-sub { font-size: 18px; color: var(--secondary); margin-bottom: 56px; }
+  #tuxbuddy-landing .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto 52px;
+    text-align: left;
+  }
+  #tuxbuddy-landing .step .num { font-size: 13px; font-weight: 600; color: var(--btn); letter-spacing: 0.04em; margin-bottom: 10px; }
+  #tuxbuddy-landing .step h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  #tuxbuddy-landing .step p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; color: var(--secondary); }
+  #tuxbuddy-landing .step a { font-size: 12.5px; color: var(--link); }
+  #tuxbuddy-landing .step a:hover { text-decoration: underline; }
+
   #tuxbuddy-landing footer { background: var(--bg-gray); border-top: 1px solid var(--hairline); padding: 24px 32px 30px; font-size: 12px; line-height: 1.7; color: var(--tertiary); }
   #tuxbuddy-landing footer .row { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
   #tuxbuddy-landing footer .sep { border: none; border-top: 1px solid var(--hairline); margin: 10px 0 12px; }
@@ -250,7 +307,9 @@
       TuxBuddy
     </span>
     <a href="#capabilities" data-en="Capabilities" data-cn="能力">Capabilities</a>
+    <a href="#ecosystem" data-en="Ecosystem" data-cn="生态">Ecosystem</a>
     <a href="#roadmap" data-en="Roadmap" data-cn="路线图">Roadmap</a>
+    <a href="#get-started" data-en="Get started" data-cn="上手">Get started</a>
     <a href="https://github.com/TuxBuddy">GitHub</a>
     <button type="button" class="lang" id="tb-lang">中文</button>
   </nav>
@@ -330,6 +389,79 @@
     </div>
   </section>
 
+  <section class="pos-sec" id="positioning">
+    <h2 data-en="AI Native. Not another panel." data-cn="AI 原生，不止是面板。">AI Native. Not another panel.</h2>
+    <div class="cn-sub" data-en="TuxBuddy is an AI-native infrastructure operations platform — it detects, diagnoses and verifies, and you stay in charge." data-cn="TuxBuddy 是 AI 原生的基础设施运维平台：自动发现、诊断与验证，决定权始终在你手里。">TuxBuddy is an AI-native infrastructure operations platform — it detects, diagnoses and verifies, and you stay in charge.</div>
+    <div class="compare">
+      <div class="cmp">
+        <h3 data-en="Traditional server panels" data-cn="传统主机面板">Traditional server panels</h3>
+        <ul>
+          <li data-en="You watch dashboards and click the buttons yourself." data-cn="人盯面板，人点按钮。">You watch dashboards and click the buttons yourself.</li>
+          <li data-en="Diagnosis lives in personal scripts and tribal knowledge." data-cn="排障靠个人经验和零散脚本。">Diagnosis lives in personal scripts and tribal knowledge.</li>
+          <li data-en="Changes go in with little verification or audit." data-cn="变更缺乏验证，审计难以回放。">Changes go in with little verification or audit.</li>
+        </ul>
+      </div>
+      <div class="cmp hl">
+        <h3 data-en="The TuxBuddy way" data-cn="TuxBuddy 的方式">The TuxBuddy way</h3>
+        <ul>
+          <li data-en="Alerts trigger evidence collection and AI root-cause analysis." data-cn="告警自动触发取证与 AI 根因分析。">Alerts trigger evidence collection and AI root-cause analysis.</li>
+          <li data-en="Every fix is planned, approved by you, executed and verified." data-cn="每个修复：先规划、经你审批、再执行并验证。">Every fix is planned, approved by you, executed and verified.</li>
+          <li data-en="Full audit trail — every high-risk action is on the record." data-cn="全量审计：每个高危动作都有据可查。">Full audit trail — every high-risk action is on the record.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="eco-sec" id="ecosystem">
+    <div class="sec-head">
+      <h2 data-en="One ecosystem. Five planes." data-cn="一个生态，五个平面。">One ecosystem. Five planes.</h2>
+      <div class="cn-sub" data-en="Open-source repos with one map — from console to kernel." data-cn="开源仓库，一张地图 —— 从控制台到内核。">Open-source repos with one map — from console to kernel.</div>
+    </div>
+    <div class="eco-grid">
+      <div class="eco">
+        <h3 data-en="Control Plane" data-cn="管理控制平面">Control Plane</h3>
+        <div class="role" data-en="Console, API and deployment" data-cn="控制台、API 与部署">Console, API and deployment</div>
+        <ul>
+          <li><a href="https://github.com/TuxBuddy/manage-service">manage-service</a><span class="dim" data-en="Control plane API (Go)" data-cn="控制面 API（Go）">Control plane API (Go)</span></li>
+          <li><a href="https://github.com/TuxBuddy/manage-frontend">manage-frontend</a><span class="dim" data-en="Web console (Vue 3)" data-cn="Web 控制台（Vue 3）">Web console (Vue 3)</span></li>
+          <li><a href="https://github.com/TuxBuddy/manage">manage</a><span class="dim" data-en="Deploy & docs" data-cn="部署与文档">Deploy &amp; docs</span></li>
+        </ul>
+      </div>
+      <div class="eco">
+        <h3 data-en="Node Agent" data-cn="节点执行平面">Node Agent</h3>
+        <div class="role" data-en="On every managed host" data-cn="部署在每台受管主机">On every managed host</div>
+        <ul>
+          <li><a href="https://github.com/TuxBuddy/manage-agent">manage-agent</a><span class="dim" data-en="Agent, plugins, tasks (Go)" data-cn="节点 Agent、插件与任务（Go）">Agent, plugins, tasks (Go)</span></li>
+        </ul>
+      </div>
+      <div class="eco">
+        <h3 data-en="Observability" data-cn="观测与诊断">Observability</h3>
+        <div class="role" data-en="Host metrics to kernel evidence" data-cn="从主机指标到内核证据">Host metrics to kernel evidence</div>
+        <ul>
+          <li><a href="https://github.com/TuxBuddy/system-monitor">system-monitor</a><span class="dim" data-en="Rust host observability + MCP" data-cn="Rust 主机观测 + MCP">Rust host observability + MCP</span></li>
+        </ul>
+      </div>
+      <div class="eco">
+        <h3 data-en="AI Services" data-cn="AI 智能平面">AI Services</h3>
+        <div class="role" data-en="Diagnosis, agents and harness" data-cn="诊断、Agent 与运行时">Diagnosis, agents and harness</div>
+        <ul>
+          <li><a href="https://github.com/TuxBuddy/ai-service">ai-service</a><span class="dim" data-en="AI chat, tools, diagnosis (Go)" data-cn="AI 会话、工具与诊断（Go）">AI chat, tools, diagnosis (Go)</span></li>
+          <li><a href="https://github.com/TuxBuddy/ai-agent">ai-agent</a><span class="dim" data-en="Terminal TUI agent" data-cn="终端 TUI Agent">Terminal TUI agent</span></li>
+          <li><a href="https://github.com/TuxBuddy/ai">ai</a><span class="dim" data-en="AI suite deploy & site" data-cn="AI 套件部署与产品站">AI suite deploy &amp; site</span></li>
+        </ul>
+      </div>
+      <div class="eco">
+        <h3 data-en="Governance & Site" data-cn="治理与官网">Governance &amp; Site</h3>
+        <div class="role" data-en="Specs, roadmap and this page" data-cn="契约规范、路线图与本页">Specs, roadmap and this page</div>
+        <ul>
+          <li><a href="https://github.com/TuxBuddy/TuxBuddy">TuxBuddy</a><span class="dim" data-en="Org meta, contracts, ADR/RFC" data-cn="组织治理、契约规范、ADR/RFC">Org meta, contracts, ADR/RFC</span></li>
+          <li><a href="https://github.com/TuxBuddy/tuxbuddy.github.io">tuxbuddy.github.io</a><span class="dim" data-en="This website" data-cn="本官网">This website</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="eco-note" data-en="Architecture, unified contracts (Resource / Task / Evidence / Capability) and the open roadmap live in the TuxBuddy repo." data-cn="组织架构、四套统一契约（Resource / Task / Evidence / Capability）与公开路线图见 TuxBuddy 仓库。">Architecture, unified contracts (Resource / Task / Evidence / Capability) and the open roadmap live in the TuxBuddy repo.</p>
+  </section>
+
   <section class="road-sec" id="roadmap">
     <h2 data-en="Roadmap" data-cn="路线图">Roadmap</h2>
     <div class="cn-sub" data-en="Brand first. Core next. Depth last." data-cn="先品牌，再核心，后纵深。">Brand first. Core next. Depth last.</div>
@@ -358,6 +490,41 @@
         <h4 data-en="Diagnose & Automate" data-cn="诊断与自动修复">Diagnose & Automate</h4>
         <div class="sub" data-en="Network diagnosis · Auto-remediation" data-cn="网络诊断 · 自动运维">Network diagnosis · Auto-remediation</div>
       </div>
+    </div>
+  </section>
+
+  <section class="gs-sec" id="get-started">
+    <h2 data-en="Up and running in four steps." data-cn="四步上手。">Up and running in four steps.</h2>
+    <div class="cn-sub" data-en="From zero to a diagnosed node." data-cn="从零开始，到一次完整的节点诊断。">From zero to a diagnosed node.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4 data-en="Install" data-cn="安装控制面">Install</h4>
+        <p data-en="Deploy the control plane with Docker Compose, systemd or Helm — one command to start." data-cn="用 Docker Compose、systemd 或 Helm 部署控制面，一条命令起步。">Deploy the control plane with Docker Compose, systemd or Helm — one command to start.</p>
+        <a href="https://github.com/TuxBuddy/manage" data-en="TuxBuddy/manage ›" data-cn="TuxBuddy/manage ›">TuxBuddy/manage ›</a>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4 data-en="Connect a node" data-cn="接入节点">Connect a node</h4>
+        <p data-en="Install the agent on each host and register it with a one-time token — mTLS optional." data-cn="在每台主机安装 Agent，用一次性令牌完成注册 —— 可选 mTLS。">Install the agent on each host and register it with a one-time token — mTLS optional.</p>
+        <a href="https://github.com/TuxBuddy/manage-agent" data-en="TuxBuddy/manage-agent ›" data-cn="TuxBuddy/manage-agent ›">TuxBuddy/manage-agent ›</a>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4 data-en="View" data-cn="统一查看">View</h4>
+        <p data-en="Assets, private software repos, metrics and tasks in one web console." data-cn="资产、私有软件仓库、指标与运维任务，一个控制台看全。">Assets, private software repos, metrics and tasks in one web console.</p>
+        <a href="https://tuxbuddy.github.io/manage/" data-en="Console docs ›" data-cn="控制台文档 ›">Console docs ›</a>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4 data-en="Diagnose" data-cn="诊断">Diagnose</h4>
+        <p data-en="Ask the AI: it reads your hosts over MCP tools — read-only by default, actions need approval." data-cn="向 AI 提问：它通过 MCP 工具读取主机 —— 默认只读，动作需审批。">Ask the AI: it reads your hosts over MCP tools — read-only by default, actions need approval.</p>
+        <a href="https://github.com/TuxBuddy/ai-service" data-en="TuxBuddy/ai-service ›" data-cn="TuxBuddy/ai-service ›">TuxBuddy/ai-service ›</a>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn-pill" href="https://github.com/TuxBuddy/manage" data-en="Get started on GitHub" data-cn="前往 GitHub 上手">Get started on GitHub</a>
+      <a class="link-more" href="https://tuxbuddy.github.io/manage/" data-en="Read the docs ›" data-cn="阅读文档 ›">Read the docs ›</a>
     </div>
   </section>
 
