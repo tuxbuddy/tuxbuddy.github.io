@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>TuxBuddy — A penguin buddy for your clusters</title>
-  <meta name="description" content="TuxBuddy is an open-source cloud-native ecosystem: Kubernetes automation, eBPF observability, network diagnostics and MCP-native AI operations — all your clusters, one buddy. 给集群配一只企鹅伙伴。">
+  <title>TuxBuddy — A penguin buddy for your Linux</title>
+  <meta name="description" content="TuxBuddy is an AI-native Linux system observability &amp; diagnostics ecosystem: eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis. 深入系统，洞察内核。">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:title" content="TuxBuddy — A penguin buddy for your clusters">
-  <meta property="og:description" content="Kubernetes automation, eBPF observability, network diagnostics and MCP-native AI operations — all your clusters, one buddy.">
+  <meta property="og:title" content="TuxBuddy — A penguin buddy for your Linux">
+  <meta property="og:description" content="eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis — every Linux you run, watched over by one buddy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuxbuddy.github.io/">
   <meta property="og:image" content="https://tuxbuddy.github.io/assets/og.png">
@@ -345,7 +345,7 @@
 
     /* roadmap — timeline on a rail */
     .road-sec { background: var(--bg-gray); padding: var(--sp-sec) 0; }
-    .phases { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .phases { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
     .phases::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: var(--hairline); }
     .phase { position: relative; }
     .phase .dot {
@@ -531,9 +531,9 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <div class="eyebrow" data-en="TuxBuddy · Open Source" data-cn="TuxBuddy · 开源项目">TuxBuddy · Open Source</div>
-          <h1><span data-en="Meet the " data-cn="为你的集群，配一位">Meet the </span><span class="grad" data-en="buddy." data-cn="伙伴。">buddy.</span></h1>
-          <div class="hero-tag" data-en="A penguin buddy for your clusters." data-cn="一只企鹅，照看你所有的集群。">A penguin buddy for your clusters.</div>
-          <p class="hero-desc" data-en="Kubernetes automation, eBPF observability, network diagnostics and MCP-native AI operations — every cluster you run, watched over by one buddy." data-cn="Kubernetes 自动运维、eBPF 可观测、网络故障诊断与 MCP 智能运维 —— 一只企鹅，照看你的所有集群。">Kubernetes automation, eBPF observability, network diagnostics and MCP-native AI operations — every cluster you run, watched over by one buddy.</p>
+          <h1><span data-en="Meet the " data-cn="为你的 Linux，配一位">Meet the </span><span class="grad" data-en="buddy." data-cn="伙伴。">buddy.</span></h1>
+          <div class="hero-tag" data-en="A penguin buddy for your Linux." data-cn="一只企鹅，照看你每一台 Linux。">A penguin buddy for your Linux.</div>
+          <p class="hero-desc" data-en="eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis — every Linux you run, watched over by one buddy." data-cn="eBPF 内核观测、性能诊断、硬件健康与 AI 根因分析 —— 一只企鹅，照看你的每一台 Linux。">eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis — every Linux you run, watched over by one buddy.</p>
           <div class="cta-row">
             <a class="btn-pill" href="https://github.com/TuxBuddy" data-en="Star on GitHub" data-cn="GitHub 加星">Star on GitHub</a>
             <a class="link-more" href="#roadmap" data-en="Learn more ›" data-cn="了解更多 ›">Learn more ›</a>
@@ -564,15 +564,15 @@
       <div class="wrap term-grid">
         <div>
           <div class="sec-rule"><span class="sec-no">01</span></div>
-          <h2 data-en="One buddy. Every layer." data-cn="一只企鹅。全栈运维。">One buddy. Every layer.</h2>
-          <p class="cn-sub" data-en="From your first cluster to every cluster." data-cn="一只企鹅，贯穿全栈。">From your first cluster to every cluster.</p>
+          <h2 data-en="One buddy. Every layer." data-cn="一只企鹅。深入每一层。">One buddy. Every layer.</h2>
+          <p class="cn-sub" data-en="From your first host to the whole fleet." data-cn="从第一台主机，到整个机群。">From your first host to the whole fleet.</p>
         </div>
-        <div class="term-card" role="img" aria-label="Terminal demo: tux status --all shows two healthy clusters; tux diagnose network is running">
+        <div class="term-card" role="img" aria-label="Terminal demo: tux status --all shows two healthy nodes; tux diagnose io is running">
           <div class="win" aria-hidden="true"><i></i><i></i><i></i></div>
           <div><span class="p">$</span> <span class="cmd">tux status --all</span></div>
-          <div><svg class="t-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3.2 3.2 5.8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>dev  <span class="dim">· 12 pods · healthy</span></div>
-          <div><svg class="t-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3.2 3.2 5.8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>prod <span class="dim">· 3 clusters · connected</span></div>
-          <div><span class="p">$</span> <span class="cmd">tux diagnose network</span> <span class="cursor-blink">▊</span></div>
+          <div><svg class="t-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3.2 3.2 5.8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>node-07 <span class="dim">· 128 cores · healthy</span></div>
+          <div><svg class="t-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3.2 3.2 5.8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>node-12 <span class="dim">· kernel 6.6 · probes ok</span></div>
+          <div><span class="p">$</span> <span class="cmd">tux diagnose io</span> <span class="cursor-blink">▊</span></div>
         </div>
       </div>
     </section>
@@ -580,38 +580,38 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">02</span></div>
-          <h2 data-en="Everything your clusters need." data-cn="集群所需，一站照看。">Everything your clusters need.</h2>
+          <h2 data-en="Everything your Linux needs." data-cn="Linux 所需，一站照看。">Everything your Linux needs.</h2>
           <p class="sec-sub" data-en="Five capabilities, open-sourced phase by phase." data-cn="五大能力，按阶段开源。">Five capabilities, open-sourced phase by phase.</p>
         </div>
         <div class="cap-list">
           <div class="cap-row">
             <div class="cap-no">01</div>
-            <h3 data-en="Kubernetes, handled." data-cn="Kubernetes，妥了。">Kubernetes, handled.</h3>
-            <p class="cap-desc" data-en="Audits, healing and routine operations — done for you, on intent." data-cn="巡检、修复与日常变更，按你的意图自动完成。">Audits, healing and routine operations — done for you, on intent.</p>
+            <h3 data-en="Down to the kernel." data-cn="深入内核。">Down to the kernel.</h3>
+            <p class="cap-desc" data-en="eBPF kernel observability — scheduler, block IO, TCP, OOM and IRQ, with zero code changes." data-cn="eBPF 内核观测：调度、块 IO、TCP、OOM 与中断，零侵入。">eBPF kernel observability — scheduler, block IO, TCP, OOM and IRQ, with zero code changes.</p>
             <div class="soon" data-en="Coming soon" data-cn="即将推出">Coming soon</div>
           </div>
           <div class="cap-row">
             <div class="cap-no">02</div>
-            <h3 data-en="See everything. Touch nothing." data-cn="看得见一切，不用改一行代码。">See everything. Touch nothing.</h3>
-            <p class="cap-desc" data-en="eBPF runtime visibility — latency, calls and packets, with zero code changes." data-cn="eBPF 运行时可观测：延迟、调用与丢包，零侵入。">eBPF runtime visibility — latency, calls and packets, with zero code changes.</p>
+            <h3 data-en="Find the bottleneck." data-cn="直击瓶颈。">Find the bottleneck.</h3>
+            <p class="cap-desc" data-en="CPU, memory, storage and network diagnostics — from symptom to root cause." data-cn="CPU、内存、存储与网络诊断：从现象直抵根因。">CPU, memory, storage and network diagnostics — from symptom to root cause.</p>
             <div class="soon" data-en="Coming soon" data-cn="即将推出">Coming soon</div>
           </div>
           <div class="cap-row">
             <div class="cap-no">03</div>
-            <h3 data-en="Find the root cause." data-cn="直击根因。">Find the root cause.</h3>
-            <p class="cap-desc" data-en="Trace any failed request across services, overlays and nodes." data-cn="跨服务、Overlay 与节点，追踪每一次失败请求。">Trace any failed request across services, overlays and nodes.</p>
+            <h3 data-en="Hardware health." data-cn="硬件健康。">Hardware health.</h3>
+            <p class="cap-desc" data-en="SMART, NVMe, EDAC, hwmon, MCE and PCIe AER — multi-source early warning." data-cn="SMART、NVMe、EDAC、hwmon、MCE 与 PCIe AER 多源预警。">SMART, NVMe, EDAC, hwmon, MCE and PCIe AER — multi-source early warning.</p>
             <div class="soon" data-en="Coming soon" data-cn="即将推出">Coming soon</div>
           </div>
           <div class="cap-row">
             <div class="cap-no">04</div>
-            <h3 data-en="MCP native." data-cn="MCP 原生。">MCP native.</h3>
-            <p class="cap-desc" data-en="Every capability becomes a tool your AI agents can call." data-cn="所有能力封装成工具，供你的 AI 助手直接调用。">Every capability becomes a tool your AI agents can call.</p>
+            <h3 data-en="Containers, observed." data-cn="容器可观测。">Containers, observed.</h3>
+            <p class="cap-desc" data-en="Pod to Cgroup to Process to Kernel resource correlation, read-only." data-cn="Pod → Cgroup → 进程 → 内核的资源关联，只读观测。">Pod to Cgroup to Process to Kernel resource correlation, read-only.</p>
             <div class="soon" data-en="Coming soon" data-cn="即将推出">Coming soon</div>
           </div>
           <div class="cap-row">
             <div class="cap-no">05</div>
-            <h3 data-en="Every cluster. One buddy." data-cn="所有集群，一只企鹅。">Every cluster. One buddy.</h3>
-            <p class="cap-desc" data-en="Dev to prod, ARM to x86 — anywhere Kubernetes runs." data-cn="从 dev 到 prod，ARM 到 x86，K8s 跑哪它管哪。">Dev to prod, ARM to x86 — anywhere Kubernetes runs.</p>
+            <h3 data-en="AI root cause." data-cn="AI 根因分析。">AI root cause.</h3>
+            <p class="cap-desc" data-en="Evidence-driven diagnosis: alerts trigger forensics, analysis and verified fixes." data-cn="证据驱动诊断：告警触发取证、分析与可验证的修复建议。">Evidence-driven diagnosis: alerts trigger forensics, analysis and verified fixes.</p>
             <div class="soon" data-en="Coming soon" data-cn="即将推出">Coming soon</div>
           </div>
         </div>
@@ -623,7 +623,7 @@
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">03</span></div>
           <h2 data-en="AI Native. Not another panel." data-cn="AI 原生，不止是面板。">AI Native. Not another panel.</h2>
-          <p class="sec-sub" data-en="TuxBuddy is an AI-native infrastructure operations platform — it detects, diagnoses and verifies, and you stay in charge." data-cn="TuxBuddy 是 AI 原生的基础设施运维平台：自动发现、诊断与验证，决定权始终在你手里。">TuxBuddy is an AI-native infrastructure operations platform — it detects, diagnoses and verifies, and you stay in charge.</p>
+          <p class="sec-sub" data-en="TuxBuddy is an AI-native Linux system observability and diagnostics ecosystem — it detects, diagnoses and verifies, and you stay in charge." data-cn="TuxBuddy 是 AI 原生的 Linux 系统可观测与故障诊断生态：自动发现、诊断与验证，决定权始终在你手里。">TuxBuddy is an AI-native Linux system observability and diagnostics ecosystem — it detects, diagnoses and verifies, and you stay in charge.</p>
         </div>
         <div class="compare">
           <div class="cmp">
@@ -732,32 +732,38 @@
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">05</span></div>
           <h2 data-en="Roadmap" data-cn="路线图">Roadmap</h2>
-          <p class="sec-sub" data-en="Brand first. Core next. Depth last." data-cn="先品牌，再核心，后纵深。">Brand first. Core next. Depth last.</p>
+          <p class="sec-sub" data-en="Accuracy first. Depth next. AI last." data-cn="先准确，再纵深，后智能。">Accuracy first. Depth next. AI last.</p>
         </div>
         <div class="phases">
           <div class="phase now">
             <div class="dot" aria-hidden="true"></div>
-            <div class="tag" data-en="Phase 0 · Now" data-cn="阶段 0 · 进行中">Phase 0 · Now</div>
-            <h3 data-en="Brand &amp; Site" data-cn="品牌与官网">Brand &amp; Site</h3>
-            <div class="sub" data-en="Mascot · Profile · Landing" data-cn="吉祥物 · 组织主页 · 官网">Mascot · Profile · Landing</div>
+            <div class="tag" data-en="v0.2 · Now" data-cn="v0.2 · 进行中">v0.2 · Now</div>
+            <h3 data-en="Kernel Observability Foundations" data-cn="内核观测基础">Kernel Observability Foundations</h3>
+            <div class="sub" data-en="Correctness · Compat matrix · Telemetry storage" data-cn="正确性 · 兼容矩阵 · 遥测存储">Correctness · Compat matrix · Telemetry storage</div>
           </div>
           <div class="phase next">
             <div class="dot" aria-hidden="true"></div>
-            <div class="tag" data-en="Phase 1 · Next" data-cn="阶段 1 · 下一步">Phase 1 · Next</div>
-            <h3 data-en="Core + MCP" data-cn="核心引擎 + MCP">Core + MCP</h3>
-            <div class="sub" data-en="Multi-cluster · CLI · MCP server" data-cn="跨集群 · CLI · MCP 服务">Multi-cluster · CLI · MCP server</div>
+            <div class="tag" data-en="v0.4 · Next" data-cn="v0.4 · 下一步">v0.4 · Next</div>
+            <h3 data-en="Deep System Observability" data-cn="深度系统观测">Deep System Observability</h3>
+            <div class="sub" data-en="CPU · Memory · IO · Network · Hardware" data-cn="CPU · 内存 · IO · 网络 · 硬件">CPU · Memory · IO · Network · Hardware</div>
           </div>
           <div class="phase">
             <div class="dot" aria-hidden="true"></div>
-            <div class="tag" data-en="Phase 2" data-cn="阶段 2">Phase 2</div>
-            <h3 data-en="eBPF Observability" data-cn="eBPF 可观测">eBPF Observability</h3>
-            <div class="sub" data-en="Metrics · Tracing" data-cn="指标 · 追踪">Metrics · Tracing</div>
+            <div class="tag" data-en="v0.6" data-cn="v0.6">v0.6</div>
+            <h3 data-en="Container &amp; K8s Observation" data-cn="容器与 K8s 观测">Container &amp; K8s Observation</h3>
+            <div class="sub" data-en="Pod → Cgroup → Kernel, read-only" data-cn="Pod → Cgroup → 内核，只读">Pod → Cgroup → Kernel, read-only</div>
           </div>
           <div class="phase">
             <div class="dot" aria-hidden="true"></div>
-            <div class="tag" data-en="Phase 3" data-cn="阶段 3">Phase 3</div>
-            <h3 data-en="Diagnose &amp; Automate" data-cn="诊断与自动修复">Diagnose &amp; Automate</h3>
-            <div class="sub" data-en="Network diagnosis · Auto-remediation" data-cn="网络诊断 · 自动运维">Network diagnosis · Auto-remediation</div>
+            <div class="tag" data-en="v0.8" data-cn="v0.8">v0.8</div>
+            <h3 data-en="AI-driven Diagnosis" data-cn="智能系统诊断">AI-driven Diagnosis</h3>
+            <div class="sub" data-en="Professional agents · Evidence chain" data-cn="专业 Agent · 证据链">Professional agents · Evidence chain</div>
+          </div>
+          <div class="phase">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="tag" data-en="v1.0" data-cn="v1.0">v1.0</div>
+            <h3 data-en="Production Grade" data-cn="生产级">Production Grade</h3>
+            <div class="sub" data-en="Accuracy · Overhead · Scale" data-cn="准确率 · 开销 · 规模">Accuracy · Overhead · Scale</div>
           </div>
         </div>
       </div>
@@ -786,7 +792,7 @@
           <div class="step">
             <div class="num">03</div>
             <h3 data-en="View" data-cn="统一查看">View</h3>
-            <p data-en="Assets, private software repos, metrics and tasks in one web console." data-cn="资产、私有软件仓库、指标与运维任务，一个控制台看全。">Assets, private software repos, metrics and tasks in one web console.</p>
+            <p data-en="Assets, metrics, kernel events and ops tasks in one web console." data-cn="资产、指标、内核事件与运维任务，一个控制台看全。">Assets, metrics, kernel events and ops tasks in one web console.</p>
             <a href="https://tuxbuddy.github.io/manage/" data-en="Console docs ›" data-cn="控制台文档 ›">Console docs ›</a>
           </div>
           <div class="step">
