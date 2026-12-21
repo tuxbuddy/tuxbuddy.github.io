@@ -1,20 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TuxBuddy Deploy</title>
-  <script>
-    const current = new URL(location.href)
-    if (/^\/manage(?:\/|$)/.test(current.pathname)) {
-      current.pathname = current.pathname.replace(/^\/manage(?=\/|$)/, '/deploy')
-      location.replace(current.href)
-    }
-  </script>
-</head>
-<body>
-  <h1>TuxBuddy Deploy</h1>
-  <p>Manage 安装文档已迁入 <a href="/deploy/">TuxBuddy Deploy</a>。</p>
-  <a href="/">返回官网</a>
-</body>
+<meta charset="utf-8">
+<title>TuxBuddy Deploy</title>
+<script>location.replace('/deploy/' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/deploy/"></noscript>
+<a href="/deploy/">在 TuxBuddy Deploy 查看此文档</a>
 </html>
