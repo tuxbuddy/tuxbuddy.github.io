@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找不到页面 · TuxBuddy</title>
+  <script>
+    const current = new URL(location.href)
+    if (/^\/manage(?:\/|$)/.test(current.pathname)) {
+      current.pathname = current.pathname.replace(/^\/manage(?=\/|$)/, '/deploy')
+      location.replace(current.href)
+    }
+  </script>
+</head>
+<body>
+  <h1>找不到页面 · TuxBuddy</h1>
+  <p>Manage 安装文档已迁入 <a href="/deploy/">TuxBuddy Deploy</a>。</p>
+  <a href="/">返回官网</a>
+</body>
+</html>

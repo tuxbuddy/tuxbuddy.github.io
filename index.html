@@ -325,6 +325,9 @@
 
     /* ecosystem — one map, five planes */
     .eco-sec { background: var(--bg); padding: var(--sp-sec) 0; }
+    .product-guides { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .product-guides a { padding: 9px 16px; border: 1px solid var(--hairline); border-radius: 8px; font-size: 15px; font-weight: 600; }
+    .product-guides a:hover, .product-guides a:focus-visible { border-color: currentColor; }
     .eco-list { border-top: 1px solid var(--hairline); }
     .eco-row {
       display: grid;
@@ -668,9 +671,15 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">04</span></div>
-          <h2 data-en="One ecosystem. Five planes." data-cn="一个生态，五个平面。">One ecosystem. Five planes.</h2>
-          <p class="sec-sub" data-en="Open-source repos with one map — from console to kernel." data-cn="开源仓库，一张地图 —— 从控制台到内核。">Open-source repos with one map — from console to kernel.</p>
+          <h2 data-en="Choose your starting point." data-cn="从你要做的事开始。">Choose your starting point.</h2>
+          <p class="sec-sub" data-en="Choose a task or browse the repositories below." data-cn="按场景选择安装入口，或在下方查找对应的代码仓库。">Choose a task or browse the repositories below.</p>
         </div>
+        <nav aria-label="Product guides" class="product-guides">
+          <a href="https://tuxbuddy.github.io/deploy/guide/quickstart.html" data-en="Manage a fleet" data-cn="管理多台主机">Manage a fleet</a>
+          <a href="https://github.com/tuxbuddy/system-monitor" data-en="Diagnose a single host" data-cn="诊断本机">Diagnose a single host</a>
+          <a href="https://github.com/tuxbuddy/deploy/tree/main/ai" data-en="Run TuxBuddy AI" data-cn="独立部署 AI">Run TuxBuddy AI</a>
+          <a href="https://github.com/tuxbuddy/ark" data-en="Connect Ark CMDB" data-cn="接入 Ark CMDB">Connect Ark CMDB</a>
+        </nav>
         <div class="eco-list">
           <div class="eco-row">
             <div>
@@ -679,8 +688,9 @@
             </div>
             <ul class="eco-repos">
               <li><a href="https://github.com/TuxBuddy/manage-service">manage-service</a><span class="dim" data-en="Control plane API (Go)" data-cn="控制面 API（Go）">Control plane API (Go)</span></li>
-              <li><a href="https://github.com/TuxBuddy/manage-frontend">manage-frontend</a><span class="dim" data-en="Web console (Vue 3)" data-cn="Web 控制台（Vue 3）">Web console (Vue 3)</span></li>
-              <li><a href="https://github.com/TuxBuddy/manage">manage</a><span class="dim" data-en="Deploy &amp; docs" data-cn="部署与文档">Deploy &amp; docs</span></li>
+              <li><a href="https://github.com/TuxBuddy/manage-frontend">manage-frontend</a><span class="dim" data-en="TuxBuddy console (Vue 3)" data-cn="TuxBuddy 控制台（Vue 3）">TuxBuddy console (Vue 3)</span></li>
+              <li><a href="https://github.com/tuxbuddy/ark">ark</a><span class="dim" data-en="CMDB, ownership and changes" data-cn="CMDB、业务归属与变更">CMDB, ownership and changes</span></li>
+              <li><a href="https://github.com/tuxbuddy/deploy">deploy</a><span class="dim" data-en="Deploy &amp; docs" data-cn="部署与文档">Deploy &amp; docs</span></li>
             </ul>
           </div>
           <div class="eco-row">
@@ -709,7 +719,7 @@
             <ul class="eco-repos">
               <li><a href="https://github.com/TuxBuddy/ai-service">ai-service</a><span class="dim" data-en="AI chat, tools, diagnosis (Go)" data-cn="AI 会话、工具与诊断（Go）">AI chat, tools, diagnosis (Go)</span></li>
               <li><a href="https://github.com/TuxBuddy/ai-agent">ai-agent</a><span class="dim" data-en="Terminal TUI agent" data-cn="终端 TUI Agent">Terminal TUI agent</span></li>
-              <li><a href="https://github.com/TuxBuddy/ai">ai</a><span class="dim" data-en="AI suite deploy &amp; site" data-cn="AI 套件部署与产品站">AI suite deploy &amp; site</span></li>
+              <li><a href="https://github.com/tuxbuddy/deploy/tree/main/ai">deploy/ai</a><span class="dim" data-en="AI suite deploy &amp; site" data-cn="AI 套件部署与产品站">AI suite deploy &amp; site</span></li>
             </ul>
           </div>
           <div class="eco-row">
@@ -781,7 +791,7 @@
             <div class="num">01</div>
             <h3 data-en="Install" data-cn="安装控制面">Install</h3>
             <p data-en="Deploy the control plane with Docker Compose, systemd or Helm — one command to start." data-cn="用 Docker Compose、systemd 或 Helm 部署控制面，一条命令起步。">Deploy the control plane with Docker Compose, systemd or Helm — one command to start.</p>
-            <a href="https://github.com/TuxBuddy/manage" data-en="TuxBuddy/manage ›" data-cn="TuxBuddy/manage ›">TuxBuddy/manage ›</a>
+            <a href="https://github.com/tuxbuddy/deploy" data-en="tuxbuddy/deploy ›" data-cn="tuxbuddy/deploy ›">tuxbuddy/deploy ›</a>
           </div>
           <div class="step">
             <div class="num">02</div>
@@ -793,7 +803,7 @@
             <div class="num">03</div>
             <h3 data-en="View" data-cn="统一查看">View</h3>
             <p data-en="Assets, metrics, kernel events and ops tasks in one web console." data-cn="资产、指标、内核事件与运维任务，一个控制台看全。">Assets, metrics, kernel events and ops tasks in one web console.</p>
-            <a href="https://tuxbuddy.github.io/manage/" data-en="Console docs ›" data-cn="控制台文档 ›">Console docs ›</a>
+            <a href="https://tuxbuddy.github.io/deploy/" data-en="Console docs ›" data-cn="控制台文档 ›">Console docs ›</a>
           </div>
           <div class="step">
             <div class="num">04</div>
@@ -803,8 +813,8 @@
           </div>
         </div>
         <div class="cta-row gs-cta">
-          <a class="btn-pill" href="https://github.com/TuxBuddy/manage" data-en="Get started on GitHub" data-cn="前往 GitHub 上手">Get started on GitHub</a>
-          <a class="link-more" href="https://tuxbuddy.github.io/manage/" data-en="Read the docs ›" data-cn="阅读文档 ›">Read the docs ›</a>
+          <a class="btn-pill" href="https://github.com/tuxbuddy/deploy" data-en="Get started on GitHub" data-cn="前往 GitHub 上手">Get started on GitHub</a>
+          <a class="link-more" href="https://tuxbuddy.github.io/deploy/" data-en="Read the docs ›" data-cn="阅读文档 ›">Read the docs ›</a>
         </div>
       </div>
     </section>
