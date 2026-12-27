@@ -1,0 +1,25 @@
+name: Product guides
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  page_build:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check entry pages, versioned fallbacks and documentation assets
+        if: github.event_name != 'page_build'
+        run: python3 -B .github/scripts/check-guides.py
+      - name: Verify the published pages
+        if: github.event_name == 'page_build'
+        run: python3 -B .github/scripts/check-guides.py --published
