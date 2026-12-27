@@ -147,7 +147,7 @@ def check(published):
         require(page.redirects == [expected] and expected in page.links, f"Broken alias {path}")
         check_page(expected, published, "KuBuddy")
     historical = Page(read("/kubuddy/changelog/v0.6.0.html", published)[0].decode())
-    link = "https://github.com/tuxbuddy/ku/blob/v0.6.0/src/changelog/v0.6.0.md"
+    link = "https://github.com/tuxbuddy/ku/blob/8e9d6dd634a52a4506ec128196c40bb24d1f0778/src/changelog/v0.6.0.md"
     require(link in historical.links and b"v0.6.0" in download(link)[0], "Missing historical notes")
     check_page("/deploy/user-guide/first-diagnosis.html", published, "第一次诊断")
     print(f"Checked {len(GUIDES)} guides with fallbacks and {len(ALIASES) + 1} legacy URLs")
