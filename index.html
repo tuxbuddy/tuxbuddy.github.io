@@ -323,8 +323,44 @@
       padding: 26px 28px;
     }
 
-    /* ecosystem — one map, five planes */
+    /* Product guides and repositories */
     .eco-sec { background: var(--bg); padding: var(--sp-sec) 0; }
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .path {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: clamp(20px, 3vw, 30px);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      scroll-margin-top: 24px;
+      overflow-wrap: anywhere;
+    }
+    .path-meta, .path-links {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .path-meta {
+      font: 12.5px/1.5 var(--mono);
+      color: #595961;
+      justify-content: space-between;
+    }
+    .path-meta b { color: var(--text); font-weight: 600; }
+    .path h3 { font-size: 23px; line-height: 1.25; letter-spacing: -.02em; }
+    .path p { font-size: 15.5px; line-height: 1.6; color: #45454c; }
+    .path-links { margin-top: auto; padding-top: 6px; }
+    .path-links a { font-size: 15px; color: var(--link); }
+    .path-links a:first-child { font-weight: 600; }
+    #tuxbuddy-landing .path-links a:hover { text-decoration: underline; }
+    @media (max-width: 720px) { .paths { grid-template-columns: 1fr; } }
     .product-guides { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
     .product-guides a { padding: 9px 16px; border: 1px solid var(--hairline); border-radius: 8px; font-size: 15px; font-weight: 600; }
     .product-guides a:hover, .product-guides a:focus-visible { border-color: currentColor; }
@@ -539,7 +575,7 @@
           <p class="hero-desc" data-en="eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis — every Linux you run, watched over by one buddy." data-cn="eBPF 内核观测、性能诊断、硬件健康与 AI 根因分析 —— 一只企鹅，照看你的每一台 Linux。">eBPF kernel observability, performance diagnostics, hardware health and AI-driven root-cause analysis — every Linux you run, watched over by one buddy.</p>
           <div class="cta-row">
             <a class="btn-pill" href="https://github.com/TuxBuddy" data-en="Star on GitHub" data-cn="GitHub 加星">Star on GitHub</a>
-            <a class="link-more" href="#roadmap" data-en="Learn more ›" data-cn="了解更多 ›">Learn more ›</a>
+            <a href="#ecosystem" class="link-more" data-en="Choose a product ›" data-cn="选择使用场景 ›">Choose a product ›</a>
           </div>
         </div>
         <div class="hero-art">
@@ -672,13 +708,60 @@
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">04</span></div>
           <h2 data-en="Choose your starting point." data-cn="从你要做的事开始。">Choose your starting point.</h2>
-          <p class="sec-sub" data-en="Choose a task or browse the repositories below." data-cn="按场景选择安装入口，或在下方查找对应的代码仓库。">Choose a task or browse the repositories below.</p>
+          <p class="sec-sub" data-en="Start with one product. KuBuddy, Ark and AI run separately from the Manage panel." data-cn="按需选择一条路径。KuBuddy、Ark 和 AI 各自独立部署，单机面板不捆绑这些组件。">Start with one product. KuBuddy, Ark and AI run separately from the Manage panel.</p>
         </div>
-        <nav aria-label="Product guides" class="product-guides">
-          <a href="https://tuxbuddy.github.io/deploy/guide/quickstart.html" data-en="Manage a fleet" data-cn="管理多台主机">Manage a fleet</a>
+        <div class="paths">
+          <article class="path" id="hosts" aria-labelledby="hosts-title">
+            <div class="path-meta">
+              <b>Manage · 0.4.3-rc.1</b>
+              <span><span data-en="Checked" data-cn="验证日">Checked</span> <time datetime="2026-12-27">2026-12-27</time></span>
+            </div>
+            <h3 id="hosts-title" data-en="Manage Linux hosts" data-cn="管理 Linux 主机">Manage Linux hosts</h3>
+            <p data-en="Try one host with Docker Compose, Linux arm64 and SQLite. The offline candidate pairs server 0.9.0 with console 0.7.0. AI stays off. Keep a backup before upgrading." data-cn="在 Linux arm64 上用 Docker Compose 和 SQLite 试装单机面板。离线候选含服务端 0.9.0 和控制台 0.7.0，AI 关闭。升级前保留整卷备份。">Try one host with Docker Compose, Linux arm64 and SQLite. The offline candidate pairs server 0.9.0 with console 0.7.0. AI stays off. Keep a backup before upgrading.</p>
+            <div class="path-links">
+              <a href="/deploy/guide/panel-recovery.html" data-guide="primary" data-en="Install and recover ›" data-cn="安装与恢复 ›">Install and recover ›</a>
+              <a href="https://github.com/tuxbuddy/deploy/blob/9d68b13ce066ffde423cc7cb905099c12d0db5ee/docs/panel-recovery.md" data-guide="fallback" data-en="GitHub copy" data-cn="GitHub 备份文档">GitHub copy</a>
+            </div>
+          </article>
+          <article class="path" id="clusters" aria-labelledby="clusters-title">
+            <div class="path-meta">
+              <b>KuBuddy · 0.6.1</b>
+              <span><span data-en="Checked" data-cn="验证日">Checked</span> <time datetime="2026-12-27">2026-12-27</time></span>
+            </div>
+            <h3 id="clusters-title" data-en="Manage a Kubernetes cluster" data-cn="管理 Kubernetes 集群">Manage a Kubernetes cluster</h3>
+            <p data-en="Use matching server and console versions with an empty MySQL 8 or PostgreSQL 16 database. Use a trusted test cluster only. Keep the old instance. Shared access is on hold." data-cn="服务端和控制台必须同版。用独立的 MySQL 8 或 PostgreSQL 16 空库重新登记与授权。仅限可信隔离试用，暂缓共享控制台。保留旧实例以便回切。">Use matching server and console versions with an empty MySQL 8 or PostgreSQL 16 database. Use a trusted test cluster only. Keep the old instance. Shared access is on hold.</p>
+            <div class="path-links">
+              <a href="/ku/guide/quickstart.html" data-guide="primary" data-en="Set up a test instance ›" data-cn="新建测试实例 ›">Set up a test instance ›</a>
+              <a href="https://github.com/tuxbuddy/ku-service/blob/e95af159c53da13f4f7066df4822ae694bc7160a/docs/installation-check.md" data-guide="fallback" data-en="Checks and rollback" data-cn="实测与回切">Checks and rollback</a>
+            </div>
+          </article>
+          <article class="path" id="ownership" aria-labelledby="ownership-title">
+            <div class="path-meta">
+              <b>Ark · 0.3.0 / b46690f</b>
+              <span><span data-en="Checked" data-cn="验证日">Checked</span> <time datetime="2026-12-27">2026-12-27</time></span>
+            </div>
+            <h3 id="ownership-title" data-en="Find an asset owner" data-cn="查看资产归属">Find an asset owner</h3>
+            <p data-en="Run the local demo with Go 1.27.5 and in-memory SQLite. Explore 24 sample hosts and their owners. Changes reset on restart. Live sync was outside this check." data-cn="用 Go 1.27.5 和内存 SQLite 打开本机演示，沿着 24 台示例主机的关系查看负责人。重启会重置数据，未验证真实环境同步。">Run the local demo with Go 1.27.5 and in-memory SQLite. Explore 24 sample hosts and their owners. Changes reset on restart. Live sync was outside this check.</p>
+            <div class="path-links">
+              <a href="/try/#ark" data-guide="primary" data-en="Try the inventory ›" data-cn="试用资产台账 ›">Try the inventory ›</a>
+              <a href="https://github.com/tuxbuddy/ark/blob/b46690fe7ed868d5b0d84c9f6569da1df84d9f42/README.md" data-guide="fallback" data-en="Source guide" data-cn="源码说明">Source guide</a>
+            </div>
+          </article>
+          <article class="path" id="ai" aria-labelledby="ai-title">
+            <div class="path-meta">
+              <b>AI Service · 0.3.0</b>
+              <span><span data-en="Checked" data-cn="验证日">Checked</span> <time datetime="2026-12-27">2026-12-27</time></span>
+            </div>
+            <h3 id="ai-title" data-en="Use AI independently" data-cn="独立使用 AI">Use AI independently</h3>
+            <p data-en="Check service health with Go 1.27.5, Docker and SQLite on Linux arm64. The check ran offline. Answers need an approved model provider. Host operations still require approval." data-cn="用 Go 1.27.5、Docker 和 SQLite 在 Linux arm64 上核验独立服务。本轮断网测启动和健康接口。生成回答需另接获准的模型，主机操作仍需审批。">Check service health with Go 1.27.5, Docker and SQLite on Linux arm64. The check ran offline. Answers need an approved model provider. Host operations still require approval.</p>
+            <div class="path-links">
+              <a href="/try/#ai" data-guide="primary" data-en="Check the service ›" data-cn="验证服务启动 ›">Check the service ›</a>
+              <a href="https://github.com/tuxbuddy/ai-service/blob/1d5b72b44f8e0786860bbd2f71be0280462906b6/README.md" data-guide="fallback" data-en="Version guide" data-cn="版本说明">Version guide</a>
+            </div>
+          </article>
+        </div>
+        <nav aria-label="More guides" data-en-label="More guides" data-cn-label="其他指南" class="product-guides">
           <a href="https://github.com/tuxbuddy/system-monitor" data-en="Diagnose a single host" data-cn="诊断本机">Diagnose a single host</a>
-          <a href="https://github.com/tuxbuddy/deploy/tree/main/ai" data-en="Run TuxBuddy AI" data-cn="独立部署 AI">Run TuxBuddy AI</a>
-          <a href="https://github.com/tuxbuddy/ark" data-en="Connect Ark CMDB" data-cn="接入 Ark CMDB">Connect Ark CMDB</a>
           <a href="https://github.com/tuxbuddy/manage-plugins" data-en="Extend with plugins" data-cn="写插件 / 用插件">Extend with plugins</a>
         </nav>
         <div class="eco-list">
@@ -692,6 +775,18 @@
               <li><a href="https://github.com/TuxBuddy/manage-frontend">manage-frontend</a><span class="dim" data-en="TuxBuddy console (Vue 3)" data-cn="TuxBuddy 控制台（Vue 3）">TuxBuddy console (Vue 3)</span></li>
               <li><a href="https://github.com/tuxbuddy/ark">ark</a><span class="dim" data-en="CMDB, ownership and changes" data-cn="CMDB、业务归属与变更">CMDB, ownership and changes</span></li>
               <li><a href="https://github.com/tuxbuddy/deploy">deploy</a><span class="dim" data-en="Deploy &amp; docs" data-cn="部署与文档">Deploy &amp; docs</span></li>
+            </ul>
+          </div>
+          <div class="eco-row">
+            <div>
+              <h3 data-en="KuBuddy" data-cn="KuBuddy 集群管理">KuBuddy</h3>
+              <div class="eco-role" data-en="Separate login and access policies" data-cn="独立登录与授权">Separate login and access policies</div>
+            </div>
+            <ul class="eco-repos">
+              <li><a href="https://github.com/tuxbuddy/ku-service">ku-service</a><span class="dim" data-en="API, permissions and approvals" data-cn="接口、权限与审批">API, permissions and approvals</span></li>
+              <li><a href="https://github.com/tuxbuddy/ku-frontend">ku-frontend</a><span class="dim" data-en="Cluster console" data-cn="集群控制台">Cluster console</span></li>
+              <li><a href="https://github.com/tuxbuddy/ku-sdk">ku-sdk</a><span class="dim" data-en="Go client and contracts" data-cn="Go 客户端与接口契约">Go client and contracts</span></li>
+              <li><a href="https://github.com/tuxbuddy/ku">ku</a><span class="dim" data-en="Guides and release notes" data-cn="部署指南与版本记录">Guides and release notes</span></li>
             </ul>
           </div>
           <div class="eco-row">
@@ -785,33 +880,33 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-rule"><span class="sec-no">06</span></div>
-          <h2 data-en="Up and running in four steps." data-cn="四步上手。">Up and running in four steps.</h2>
-          <p class="sec-sub" data-en="From zero to a diagnosed node." data-cn="从零开始，到一次完整的节点诊断。">From zero to a diagnosed node.</p>
+          <h2 data-en="Your first host, without AI." data-cn="不用 AI，走通主机诊断。">Your first host, without AI.</h2>
+          <p class="sec-sub" data-en="Follow a test alert from the first sample to the follow-up check." data-cn="从首次采样到处理后复测，跟随一条演示告警。">Follow a test alert from the first sample to the follow-up check.</p>
         </div>
         <div class="steps">
           <div class="step">
             <div class="num">01</div>
-            <h3 data-en="Install" data-cn="安装控制面">Install</h3>
-            <p data-en="Deploy the control plane with Docker Compose, systemd or Helm — one command to start." data-cn="用 Docker Compose、systemd 或 Helm 部署控制面，一条命令起步。">Deploy the control plane with Docker Compose, systemd or Helm — one command to start.</p>
-            <a href="https://github.com/tuxbuddy/deploy" data-en="tuxbuddy/deploy ›" data-cn="tuxbuddy/deploy ›">tuxbuddy/deploy ›</a>
+            <h3 data-en="Install the panel" data-cn="安装面板">Install the panel</h3>
+            <p data-en="Build the pinned offline bundle and start a clean SQLite volume." data-cn="按固定版本重建离线包，在空白 SQLite 卷上启动。">Build the pinned offline bundle and start a clean SQLite volume.</p>
+            <a href="/deploy/guide/panel-recovery.html" data-en="Panel guide ›" data-cn="面板手册 ›">Panel guide ›</a>
           </div>
           <div class="step">
             <div class="num">02</div>
-            <h3 data-en="Connect a node" data-cn="接入节点">Connect a node</h3>
-            <p data-en="Install the agent on each host and register it with a one-time token — mTLS optional." data-cn="在每台主机安装 Agent，用一次性令牌完成注册 —— 可选 mTLS。">Install the agent on each host and register it with a one-time token — mTLS optional.</p>
-            <a href="https://github.com/TuxBuddy/manage-agent" data-en="TuxBuddy/manage-agent ›" data-cn="TuxBuddy/manage-agent ›">TuxBuddy/manage-agent ›</a>
+            <h3 data-en="Connect one host" data-cn="接入一台主机">Connect one host</h3>
+            <p data-en="Register with a one-time token. Check the heartbeat and both collectors." data-cn="使用一次性令牌注册，检查心跳和两个采集器的上报。">Register with a one-time token. Check the heartbeat and both collectors.</p>
+            <a href="https://github.com/tuxbuddy/manage-agent/blob/6cbdcaaeda24407cf40fa15aad3294637fcff9a4/docs/collector-pair.md" data-en="Agent checks ›" data-cn="接入验收 ›">Agent checks ›</a>
           </div>
           <div class="step">
             <div class="num">03</div>
-            <h3 data-en="View" data-cn="统一查看">View</h3>
-            <p data-en="Assets, metrics, kernel events and ops tasks in one web console." data-cn="资产、指标、内核事件与运维任务，一个控制台看全。">Assets, metrics, kernel events and ops tasks in one web console.</p>
-            <a href="https://tuxbuddy.github.io/deploy/" data-en="Console docs ›" data-cn="控制台文档 ›">Console docs ›</a>
+            <h3 data-en="Replay an alert" data-cn="回放告警">Replay an alert</h3>
+            <p data-en="Use sample data in a separate project to see CPU throttling." data-cn="在隔离项目中用示例数据复现 CPU 限流。">Use sample data in a separate project to see CPU throttling.</p>
+            <a href="/deploy/user-guide/first-diagnosis.html" data-en="Replay guide ›" data-cn="回放步骤 ›">Replay guide ›</a>
           </div>
           <div class="step">
             <div class="num">04</div>
-            <h3 data-en="Diagnose" data-cn="诊断">Diagnose</h3>
-            <p data-en="Ask the AI: it reads your hosts over MCP tools — read-only by default, actions need approval." data-cn="向 AI 提问：它通过 MCP 工具读取主机 —— 默认只读，动作需审批。">Ask the AI: it reads your hosts over MCP tools — read-only by default, actions need approval.</p>
-            <a href="https://github.com/TuxBuddy/ai-service" data-en="TuxBuddy/ai-service ›" data-cn="TuxBuddy/ai-service ›">TuxBuddy/ai-service ›</a>
+            <h3 data-en="Verify the outcome" data-cn="核对处置效果">Verify the outcome</h3>
+            <p data-en="Compare samples from the same host. Missing data leaves the outcome open." data-cn="对照同一对象处理前后的样本。缺少证据时保留未判定。">Compare samples from the same host. Missing data leaves the outcome open.</p>
+            <a href="https://github.com/tuxbuddy/manage-service/blob/59c28163dfc64295c74b9efa56780a615668dee0/docs/verification-replay.md" data-en="See the results ›" data-cn="查看判定示例 ›">See the results ›</a>
           </div>
         </div>
         <div class="cta-row gs-cta">
@@ -858,6 +953,9 @@
       for (var j = 0; j < labelled.length; j++) {
         labelled[j].setAttribute("aria-label", lang === "en" ? labelled[j].getAttribute("data-en-label") : labelled[j].getAttribute("data-cn-label"));
       }
+      root.querySelectorAll('a[href^="/try/"]').forEach(function (link) {
+        link.href = "/try/?lang=" + (lang === "en" ? "en" : "zh") + link.hash;
+      });
       langBtn.textContent = lang === "en" ? "中文" : "EN";
     }
 

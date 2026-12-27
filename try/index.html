@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ark &amp; AI · Local checks · TuxBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #fbfbfd; color: #1d1d1f; margin: 0; font: 17px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    main, nav { margin: auto; width: min(840px, 90%); }
+    nav { display: flex; padding: 18px 0; flex-wrap: wrap; align-items: center; gap: 16px; border-bottom: 1px solid #d2d2d7; }
+    a, button { color: #0066cc; text-underline-offset: .17em; }
+    button { margin-left: auto; background: transparent; padding: 6px 12px; border: 1px solid #d2d2d7; border-radius: 20px; font-size: 15px; cursor: pointer; }
+    main { padding-bottom: 64px; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -.03em; margin: 1.2em 0 .45em; }
+    h2 { font-size: 28px; letter-spacing: -.02em; margin: 8px 0; }
+    section { border-top: 1px solid #d2d2d7; margin-top: 40px; padding-top: 24px; scroll-margin-top: 10px; }
+    p { overflow-wrap: anywhere; }
+    small { font: 13px ui-monospace, monospace; color: #51515b; }
+    pre { background: #182332; color: #f5f5f7; border-radius: 14px; padding: 20px; font: 14px/1.65 ui-monospace, monospace; overflow: auto; }
+    :focus-visible { outline: 2px solid #0066cc; outline-offset: 3px; }
+    html[lang=en] span[lang=zh-CN], html[lang=zh-CN] span[lang=en] { display:none; }
+  </style>
+</head>
+<body>
+  <nav aria-label="TuxBuddy">
+    <a href="/#ecosystem">← TuxBuddy</a>
+    <a href="#ark">Ark</a>
+    <a href="#ai">AI Service</a>
+    <button type="button" id="language" hidden><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+  </nav>
+  <main>
+    <h1><span lang="en">Try Ark and AI separately</span><span lang="zh-CN">分别试用 Ark 和 AI 服务</span></h1>
+    <p><span lang="en">Choose one check. Use a clean workspace with Git and Go 1.27.5. Downloads need internet access. Neither check needs a Manage account, production data or a model key.</span><span lang="zh-CN">任选一条路径，在干净的工作目录使用 Git 和 Go 1.27.5。下载依赖需要联网。两项均无需 Manage 账号、生产数据或模型密钥。</span></p>
+    <section id="ark">
+      <small>Ark · 0.3.0 / b46690f · 2026-12-27 UTC</small>
+      <h2><span lang="en">Find the owner of a sample host</span><span lang="zh-CN">查看示例主机的负责人</span></h2>
+      <p><span lang="en">This source snapshot runs a demo on the loopback interface using in-memory SQLite. Keep port 18086 free.</span><span lang="zh-CN">以下源码快照用内存 SQLite 运行回环演示，需留出本机 18086 端口。</span></p>
+      <pre tabindex="0"><code>set -eu
+git clone --no-checkout https://github.com/tuxbuddy/ark.git ark-demo
+cd ark-demo
+git switch --detach b46690fe7ed868d5b0d84c9f6569da1df84d9f42
+GOWORK=off go build -mod=readonly -trimpath -o ark ./cmd/ark
+ARK_ADDR=127.0.0.1:18086 ./ark -demo</code></pre>
+      <p><span lang="en">Open http://127.0.0.1:18086/ in a local browser. Expect 24 hosts, 4 clusters, 8 apps and 3 owners. Follow a host through the topology. Press Ctrl+C to stop and discard the demo data. Live sync and single sign-on are untested.</span><span lang="zh-CN">在本机浏览器打开 http://127.0.0.1:18086/，应看到 24 台主机、4 个集群、8 个应用和 3 位负责人。沿关系拓扑查看归属。按 Ctrl+C 停止并丢弃演示数据。未验证真实同步和单点登录。</span></p>
+      <a href="https://github.com/tuxbuddy/ark/blob/b46690fe7ed868d5b0d84c9f6569da1df84d9f42/README.md"><span lang="en">Ark source instructions</span><span lang="zh-CN">Ark 源码说明</span></a>
+    </section>
+    <section id="ai">
+      <small>AI Service · v0.3.0 / e827b89 · 2026-12-27 UTC</small>
+      <h2><span lang="en">Verify the AI service without a model</span><span lang="zh-CN">不接模型，先核验 AI 服务</span></h2>
+      <p><span lang="en">Use Bash, OpenSSL and Docker with Linux arm64 support. The v0.3.0 Makefile passes a build flag to the linker. Build the server directly for this tag. It starts with SQLite and a temporary signing key in a container with no network or published ports.</span><span lang="zh-CN">需 Bash、OpenSSL 和支持 Linux arm64 的 Docker。v0.3.0 的 Makefile 将编译参数误传给链接器，以下直接构建此标签的服务端。容器使用 SQLite 和临时签名密钥，启动后无外部网络，也不映射端口。</span></p>
+      <pre tabindex="0"><code>(
+  set -eu
+  git clone --depth 1 --branch v0.3.0 https://github.com/tuxbuddy/ai-service.git ai-check
+  cd ai-check
+  rev=$(git rev-parse HEAD)
+  test "$rev" = e827b89546d89a2ed9e21de433d318c6d932e292
+  GOWORK=off CGO_ENABLED=0 GOOS=linux GOARCH=arm64 \
+    go build -mod=readonly -trimpath \
+    -ldflags "-X main.version=v0.3.0 -X main.commit=$rev" \
+    -o bin/ai-service ./cmd/server
+  key=$(openssl rand -hex 48)
+  id=$(AUTH_JWT_SECRET="$key" docker run -d --rm --network=none \
+    --cap-drop=ALL --security-opt=no-new-privileges \
+    -e AUTH_JWT_SECRET -e SERVER_MODE=release \
+    -e SERVER_HOST=127.0.0.1 -e SERVER_PORT=18000 -e DB_DRIVER=sqlite \
+    -v "$PWD/bin/ai-service:/app/ai-service:ro" -w /app \
+    alpine:3.25.1 ./ai-service)
+  trap 'docker stop "$id" &gt;/dev/null 2&gt;&amp;1 || true' EXIT
+  unset key
+  for attempt in $(seq 1 60); do
+    if docker exec "$id" wget -qO- http://127.0.0.1:18000/api/v2/ai/health \
+      | grep -Fq "$rev"; then
+      echo "OK v0.3.0 $rev"
+      exit 0
+    fi
+    sleep 1
+  done
+  echo "Health check failed" &gt;&amp;2
+  exit 1
+)</code></pre>
+      <p><span lang="en">Look for OK v0.3.0 and the pinned commit. The container stops automatically. This checks startup and build identity only. For answers, configure an approved model separately. If AI is unavailable, inspect the alert and compare fresh samples in Manage.</span><span lang="zh-CN">看到 OK v0.3.0 和指定提交号即通过，容器会自动停止。这里只核验启动和构建标识。需要回答时另行接入获准的模型。AI 不可用时，在 Manage 里查看告警并对比处理前后的新样本。</span></p>
+      <a href="https://github.com/tuxbuddy/ai-service/blob/1d5b72b44f8e0786860bbd2f71be0280462906b6/README.md"><span lang="en">Build notes and configuration</span><span lang="zh-CN">构建说明与配置</span></a>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('language')
+    const root = document.documentElement
+    const language = new URLSearchParams(location.search).get('lang')
+    if (language === 'zh') root.lang = 'zh-CN'
+    button.hidden = false
+    button.addEventListener('click', () => { root.lang = root.lang === 'en' ? 'zh-CN' : 'en' })
+  </script>
+</body>
+</html>
