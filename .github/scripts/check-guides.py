@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://tuxbuddy.github.io"
 GUIDES = {
     "hosts": ("/deploy/guide/panel-recovery.html", "deploy", "0.4.3-rc.1", "只退镜像"),
-    "clusters": ("/ku/guide/quickstart.html", "ku-service", "0.6.1", "PostgreSQL 16"),
+    "clusters": ("/ku/guide/quickstart.html", "ku-service", "0.6.2", "PostgreSQL 16"),
     "ownership": ("/try/#ark", "ark", "b46690f", "18086"),
     "ai": ("/try/#ai", "ai-service", "0.3.0", "/api/v2/ai/health"),
 }

@@ -9,7 +9,7 @@
 | 场景 | 主路径与实测范围 | 主路径 HTTP | 备用入口及 HTTP |
 | --- | --- | --- | --- |
 | 主机 | [单机面板](https://tuxbuddy.github.io/deploy/guide/panel-recovery.html) · 0.4.3-rc.1，Linux arm64，SQLite，无 AI | 200 | [固定版本手册](https://github.com/tuxbuddy/deploy/blob/9d68b13ce066ffde423cc7cb905099c12d0db5ee/docs/panel-recovery.md) 200 |
-| 集群 | [KuBuddy](https://tuxbuddy.github.io/ku/guide/quickstart.html) · 0.6.1 同版空库，只限隔离试用 | 200 | [安装与回切](https://github.com/tuxbuddy/ku-service/blob/e95af159c53da13f4f7066df4822ae694bc7160a/docs/installation-check.md) 200 |
+| 集群 | [KuBuddy](https://tuxbuddy.github.io/ku/guide/quickstart.html) · 0.6.2 同版空库，隔离试用并核验授权 | 200 | [安装与回切](https://github.com/tuxbuddy/ku-service/blob/e95af159c53da13f4f7066df4822ae694bc7160a/docs/installation-check.md) 200 |
 | 资产 | [Ark](https://tuxbuddy.github.io/try/#ark) · 0.3.0 源码快照，演示台账 | 200 | [源码说明](https://github.com/tuxbuddy/ark/blob/b46690fe7ed868d5b0d84c9f6569da1df84d9f42/README.md) 200 |
 | AI | [独立服务](https://tuxbuddy.github.io/try/#ai) · v0.3.0，离线健康检查 | 200 | [构建与配置](https://github.com/tuxbuddy/ai-service/blob/1d5b72b44f8e0786860bbd2f71be0280462906b6/README.md) 200 |
 
