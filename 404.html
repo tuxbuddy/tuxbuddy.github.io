@@ -10,12 +10,16 @@
       current.pathname = current.pathname.replace(/^\/manage(?=\/|$)/, '/deploy')
       location.replace(current.href)
     }
+    if (/^\/ku(?:\/|$)/.test(current.pathname)) {
+      current.pathname = current.pathname.replace(/^\/ku(?=\/|$)/, '/kubuddy')
+      location.replace(current.href)
+    }
   </script>
 </head>
 <body>
   <h1>找不到页面 · TuxBuddy</h1>
   <p>Manage 安装文档已迁入 <a href="/deploy/">TuxBuddy Deploy</a>。</p>
-  <p>KuBuddy 文档已迁入 <a href="/ku/guide/quickstart.html">隔离环境安装指南</a>，旧实例请先看<a href="/ku/guide/versions.html">版本与回切说明</a>。</p>
+  <p>KuBuddy 文档已迁入 <a href="/kubuddy/guide/quickstart.html">隔离环境安装指南</a>，旧实例请先看<a href="/kubuddy/guide/versions.html">版本与回切说明</a>。</p>
   <a href="/#ecosystem">返回官网选择产品</a>
 </body>
 </html>
