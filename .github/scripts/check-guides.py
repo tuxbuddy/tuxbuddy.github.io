@@ -1,5 +1,6 @@
 """Check the product guide links in a checkout or on GitHub Pages. Python 3.10+."""
 import argparse
+import os
 from datetime import date
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -13,17 +14,19 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://tuxbuddy.github.io"
 GUIDES = {
     "hosts": ("/deploy/guide/panel-recovery.html", "deploy", "0.4.3-rc.1", "只退镜像"),
-    "clusters": ("/ku/guide/quickstart.html", "ku-service", "0.6.2", "PostgreSQL 16"),
+    "clusters": ("/kubuddy/guide/quickstart.html", "kubuddy", "0.6.6", "PostgreSQL 16"),
     "ownership": ("/try/#ark", "ark", "b46690f", "18086"),
     "ai": ("/try/#ai", "ai-service", "0.3.0", "/api/v2/ai/health"),
 }
 ALIASES = {
-    "": "guide/quickstart.html", "docs/": "guide/", "guide/": "guide/",
+    "": "", "docs/": "guide/", "guide/": "guide/",
     "changelog/": "changelog/", "v4/mcp/": "guide/mcp.html",
     "zh/install/reverse-proxy/": "guide/deploy.html#二进制与反向代理",
 }
 for topic in ("architecture", "contract", "deploy", "mcp", "quickstart", "sdk", "versions"):
     ALIASES[f"guide/{topic}.html"] = f"guide/{topic}.html"
+for version in ("v0.6.0", "v0.6.2", "v0.6.6"):
+    ALIASES[f"changelog/{version}.html"] = f"changelog/{version}.html"
 
 
 def require(ok, message):
@@ -93,12 +96,18 @@ def download(url):
 
 
 def read(path, published):
-    if published or path.startswith(("/ku/", "/deploy/")):
+    local_docs = os.environ.get("KUBUDDY_DIST")
+    if published or path.startswith("/deploy/") or (path.startswith("/kubuddy/") and not local_docs):
         return download(SITE + path)
-    file = ROOT / path.lstrip("/")
+    if path.startswith("/kubuddy/"):
+        base = Path(local_docs).resolve()
+        file = base / path.removeprefix("/kubuddy/")
+    else:
+        base = ROOT
+        file = base / path.lstrip("/")
     if file.is_dir():
         file = file / "index.html"
-    require(file.resolve().is_relative_to(ROOT), "Invalid local path")
+    require(file.resolve().is_relative_to(base), "Invalid local path")
     return file.read_bytes(), None
 
 
@@ -119,7 +128,7 @@ def check_page(address, published, marker=None):
         require(data and kind != "text/html" and not data.lstrip().lower().startswith(b"<!doctype"),
                 f"Missing asset or HTML fallback {source}")
         resources.add(Path(asset.path).suffix)
-    if url.path.startswith(("/ku/", "/deploy/")):
+    if url.path.startswith(("/kubuddy/", "/deploy/")):
         require({".css", ".js"} <= resources, f"Incomplete documentation assets {address}")
     return p
 
@@ -141,16 +150,17 @@ def check(published):
         html, mime = download(backup)
         require(mime == "text/html" and marker.encode() in html, f"Wrong fallback content {key}")
     for old, new in ALIASES.items():
-        path = "/kubuddy/" + old
+        path = "/ku/" + old
         page = Page(read(path, published)[0].decode())
-        expected = "/ku/" + new
+        expected = "/kubuddy/" + new
         require(page.redirects == [expected] and expected in page.links, f"Broken alias {path}")
-        check_page(expected, published, "KuBuddy")
+        if new != "changelog/v0.6.0.html":
+            check_page(expected, published, "KuBuddy")
     historical = Page(read("/kubuddy/changelog/v0.6.0.html", published)[0].decode())
-    link = "https://github.com/tuxbuddy/ku/blob/8e9d6dd634a52a4506ec128196c40bb24d1f0778/src/changelog/v0.6.0.md"
-    require(link in historical.links and b"v0.6.0" in download(link)[0], "Missing historical notes")
+    link = "https://github.com/tuxbuddy/kubuddy/blob/8e9d6dd634a52a4506ec128196c40bb24d1f0778/src/changelog/v0.6.0.md"
+    require(not historical.redirects and link in historical.links and b"v0.6.0" in download(link)[0], "Missing historical notes")
     check_page("/deploy/user-guide/first-diagnosis.html", published, "第一次诊断")
-    print(f"Checked {len(GUIDES)} guides with fallbacks and {len(ALIASES) + 1} legacy URLs")
+    print(f"Checked {len(GUIDES)} guides with fallbacks and {len(ALIASES)} legacy URLs")
 
 
 if __name__ == "__main__":
