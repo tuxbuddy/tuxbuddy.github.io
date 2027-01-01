@@ -64,13 +64,13 @@ ARK_ADDR=127.0.0.1:18086 ./ark -demo</code></pre>
   id=$(AUTH_JWT_SECRET="$key" docker run -d --rm --network=none \
     --cap-drop=ALL --security-opt=no-new-privileges \
     -e AUTH_JWT_SECRET -e SERVER_MODE=release \
-    -e SERVER_HOST=127.0.0.1 -e SERVER_PORT=18000 -e DB_DRIVER=sqlite \
+    -e SERVER_HOST=127.0.0.1 -e SERVER_PORT=8080 -e DB_DRIVER=sqlite \
     -v "$PWD/bin/ai-service:/app/ai-service:ro" -w /app \
     alpine:3.25.1 ./ai-service)
   trap 'docker stop "$id" &gt;/dev/null 2&gt;&amp;1 || true' EXIT
   unset key
   for attempt in $(seq 1 60); do
-    if docker exec "$id" wget -qO- http://127.0.0.1:18000/api/v2/ai/health \
+    if docker exec "$id" wget -qO- http://127.0.0.1:8080/api/v2/ai/health \
       | grep -Fq "$rev"; then
       echo "OK v0.3.0 $rev"
       exit 0
